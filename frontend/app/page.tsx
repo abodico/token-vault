@@ -1,3 +1,6 @@
+import { InitializeVaultButton } from "@/components/InitializeVaultButton"
+import { ProgramInfo } from "@/components/ProgramInfo"
+import { VaultBalances } from "@/components/VaultBalances"
 import { WalletButton } from "@/components/WalletButton"
 import { WalletInfo } from "@/components/WalletInfo"
 
@@ -9,6 +12,9 @@ export default function Home() {
             <WalletButton />
 
             <WalletInfo />
+            <ProgramInfo />
+            <VaultBalances />
+            <InitializeVaultButton />
         </main>
     )
 }
