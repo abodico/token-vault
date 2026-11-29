@@ -67,6 +67,14 @@ export function useDeposit() {
                     TOKEN_MINT.toBase58(),
                 ],
             })
+
+            await queryClient.invalidateQueries({
+                queryKey: [
+                    "vault-events",
+                    publicKey?.toBase58(),
+                    TOKEN_MINT.toBase58(),
+                ],
+            })
         },
     })
 }
