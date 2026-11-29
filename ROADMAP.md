@@ -87,27 +87,15 @@ Status: In progress — nearly complete
 - [x] Verify deposit from frontend.
 - [x] Verify withdrawal from frontend.
 - [x] Verify frontend transactions are indexed.
-- [ ] Verify transaction history implementation.
+- [x] Verify transaction history implementation.
 - [ ] Implement automatic SOL balance refresh.
 
 ## Current milestone
 
-Transaction History Integration
+Automatic SOL Balance Refresh
 
-The previous session provided implementation instructions for:
-
-- `frontend/types/vault-event.ts`
-- `frontend/hooks/useVaultEvents.ts`
-- `frontend/components/TransactionHistory.tsx`
-- Adding TransactionHistory to the main page.
-- Invalidating transaction history queries after deposits and withdrawals.
-- Polling the indexer API every five seconds.
-
-The implementation has not yet been explicitly verified.
-
-Inspect the repository to determine whether these changes are already present.
-
-Do not rewrite existing working code.
+Transaction History Integration was verified manually on Localnet. New deposit
+and withdrawal entries appeared in the frontend without a manual page refresh.
 
 ## Last verified state
 
@@ -129,4 +117,108 @@ Expected balances after these transactions:
 - User token balance: 995 tokens.
 - Vault token balance: 5 tokens.
 
-These balances are historical expectations and should
+These balances are historical expectations and should be verified against the current blockchain state.
+
+## Phase 5 — Code Review and Refactoring
+
+Status: Pending
+
+- [ ] Review on-chain account validation.
+- [ ] Review PDA derivation and signing logic.
+- [ ] Review token transfer authorization.
+- [ ] Review transaction error handling.
+- [ ] Review token amount precision.
+- [ ] Review React Query cache invalidation.
+- [ ] Reduce unnecessary duplication between hooks.
+- [ ] Reduce unnecessary duplication between forms.
+- [ ] Review environment configuration.
+- [ ] Ensure secrets are excluded from Git.
+- [ ] Verify frontend production build.
+- [ ] Verify indexer build.
+- [ ] Perform final end-to-end testing.
+
+Avoid unnecessary abstractions and architectural changes.
+
+## Phase 6 — Basic UI Improvements
+
+Status: Pending
+
+- [ ] Organize the application into a clean dashboard.
+- [ ] Improve wallet and vault balance presentation.
+- [ ] Improve deposit and withdrawal forms.
+- [ ] Improve transaction history presentation.
+- [ ] Improve loading, error, and empty states.
+- [ ] Ensure basic responsive behavior.
+
+Do not spend excessive time on visual design.
+
+## Phase 7 — Documentation
+
+Status: Pending
+
+- [ ] Write project README.
+- [ ] Explain project architecture.
+- [ ] Document Vault and Vault Authority PDAs.
+- [ ] Explain deposit and withdrawal flows.
+- [ ] Explain event indexing.
+- [ ] Document prerequisites and local setup.
+- [ ] Document environment variables using safe examples.
+- [ ] Document database setup.
+- [ ] Document testing instructions.
+- [ ] Document current limitations.
+- [ ] Add application screenshots.
+
+## Phase 8 — Deployment
+
+Status: Pending
+
+- [ ] Review Devnet deployment requirements.
+- [ ] Deploy Anchor program to Devnet.
+- [ ] Create Devnet test token mint.
+- [ ] Configure Devnet frontend environment.
+- [ ] Configure Devnet indexer connection.
+- [ ] Verify end-to-end functionality on Devnet.
+- [ ] Evaluate affordable hosting.
+- [ ] Prepare portfolio demonstration.
+
+Deployment requires explicit user approval.
+Do not deploy to Mainnet.
+
+## Known limitations
+
+- Live-only event indexing.
+- No historical backfill.
+- No guaranteed missed-event recovery.
+- No finalized-event reconciliation.
+- No pagination.
+- Latest 100 events returned by the API.
+- Database insertion time instead of blockchain block time.
+- Basic frontend styling.
+- Single configured token mint.
+- No production security audit.
+
+These limitations are acceptable for the educational MVP.
+Do not overengineer the project.
+
+## Global Learning Roadmap
+
+The authoritative Solana learning plan is maintained at:
+
+`~/.codex/SOLANA_ROADMAP.md`
+
+This file tracks Token Vault implementation only.
+
+Follow the global roadmap for the broader 12-week
+Solana and Anchor learning journey.
+
+Do not skip security and testing milestones.
+
+## Roadmap maintenance rules
+
+- Update milestones only after verification.
+- Distinguish implemented and tested functionality.
+- Do not mark planned work as completed.
+- Inspect actual repository files before assuming a task is missing.
+- Continue one step at a time.
+- Obtain user approval before modifying this roadmap.
+

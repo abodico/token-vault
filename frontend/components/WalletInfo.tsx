@@ -2,7 +2,7 @@
 
 import { useConnection, useWallet } from "@solana/wallet-adapter-react"
 import { LAMPORTS_PER_SOL } from "@solana/web3.js"
-import { useEffect, useState } from "react"
+import { useQuery } from "@tanstack/react-query"
 
 export function WalletInfo() {
     const { connection } = useConnection()
@@ -10,45 +10,41 @@ export function WalletInfo() {
 
     const address = publicKey?.toBase58()
 
-    const [balanceData, setBalanceData] = useState<{
-        address: string
-        balance: number
-    } | null>(null)
+    const {
+        data: balance,
+        isPending,
+        isError,
+    } = useQuery({
+        queryKey: ["sol-balance", connection.rpcEndpoint, address],
+        queryFn: async () => {
+            if (!publicKey) {
+                throw new Error("Wallet not connected")
+            }
 
-    const balance =
-        balanceData?.address === address ? balanceData?.balance ?? null : null
-
-    useEffect(() => {
-        if (!publicKey) return
-
-        let cancelled = false
-
-        connection
-            .getBalance(publicKey)
-            .then((lamports) => {
-                if (!cancelled) {
-                    setBalanceData({
-                        address: publicKey.toBase58(),
-                        balance: lamports / LAMPORTS_PER_SOL,
-                    })
-                }
-            })
-            .catch(console.error)
-
-        return () => {
-            cancelled = true
-        }
-    }, [connection, publicKey])
+            return connection.getBalance(publicKey)
+        },
+        enabled: connected && !!publicKey,
+    })
 
     return (
         <div className="connection-detail">
             <h2>Wallet connection</h2>
+
             {connected && address ? (
                 <>
                     <code>{address}</code>
-                    <p>{balance === null ? "Loading SOL balance…" : `${balance} SOL`}</p>
+
+                    <p>
+                        {isPending
+                            ? "Loading SOL balance…"
+                            : isError
+                            ? "Failed to load SOL balance"
+                            : `${balance / LAMPORTS_PER_SOL} SOL`}
+                    </p>
                 </>
-            ) : <p>Disconnected</p>}
+            ) : (
+                <p>Disconnected</p>
+            )}
         </div>
     )
 }

@@ -74,6 +74,14 @@ export function useWithdraw() {
                     TOKEN_MINT.toBase58(),
                 ],
             })
+
+            queryClient.invalidateQueries({
+                queryKey: [
+                    "sol-balance",
+                    connection.rpcEndpoint,
+                    publicKey?.toBase58(),
+                ],
+            })
         },
     })
 }

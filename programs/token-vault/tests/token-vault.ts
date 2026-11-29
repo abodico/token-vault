@@ -713,4 +713,51 @@ describe("token-vault", () => {
         expect(vaultAccount.amount).to.equal(20_000_000_000n)
         expect(userAccount.amount).to.equal(80_000_000_000n)
     })
+
+    it("Should rollback all instructions when one instruction fails", async () => {
+        await initializeVault()
+
+        const depositIx = await program.methods
+            .deposit(new BN("30000000000"))
+            .accountsPartial({
+                user,
+                mint,
+                vault,
+                vaultAuthority,
+                tokenProgram: TOKEN_PROGRAM_ID,
+                userTokenAccount,
+            })
+            .instruction()
+
+        const withdrawIx = await program.methods
+            .withdraw(new BN("50000000000"))
+            .accountsPartial({
+                user,
+                mint,
+                vault,
+                vaultAuthority,
+                tokenProgram: TOKEN_PROGRAM_ID,
+                userTokenAccount,
+            })
+            .instruction()
+
+        const transaction = new anchor.web3.Transaction().add(
+            depositIx,
+            withdrawIx,
+        )
+
+        await expectInsufficientFunds(() =>
+            provider.sendAndConfirm(transaction),
+        )
+
+        const userAccount = await getAccount(
+            provider.connection,
+            userTokenAccount,
+        )
+
+        const vaultAccount = await getAccount(provider.connection, vault)
+
+        expect(userAccount.amount).to.equal(100_000_000_000n)
+        expect(vaultAccount.amount).to.equal(0n)
+    })
 })
