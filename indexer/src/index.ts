@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url"
 
 import { BorshCoder, EventParser, web3, type Idl } from "@anchor-lang/core"
 import { saveEvent } from "./events.js"
+import { startApi } from "./api.js"
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -75,6 +76,8 @@ async function main() {
         },
         "confirmed",
     )
+
+    startApi()
 }
 
 main().catch(console.error)
