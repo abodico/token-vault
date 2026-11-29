@@ -1,3 +1,4 @@
+import { DepositForm } from "@/components/DepositForm"
 import { InitializeVaultButton } from "@/components/InitializeVaultButton"
 import { ProgramInfo } from "@/components/ProgramInfo"
 import { VaultBalances } from "@/components/VaultBalances"
@@ -15,6 +16,7 @@ export default function Home() {
             <ProgramInfo />
             <VaultBalances />
             <InitializeVaultButton />
+            <DepositForm />
         </main>
     )
 }
