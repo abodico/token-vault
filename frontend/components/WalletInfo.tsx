@@ -40,15 +40,15 @@ export function WalletInfo() {
         }
     }, [connection, publicKey])
 
-    if (!connected || !publicKey) {
-        return <p>Please connect your wallet.</p>
-    }
-
     return (
-        <div className="space-y-2">
-            <p>Address: {address}</p>
-
-            <p>SOL Balance: {balance === null ? "Loading..." : balance}</p>
+        <div className="connection-detail">
+            <h2>Wallet connection</h2>
+            {connected && address ? (
+                <>
+                    <code>{address}</code>
+                    <p>{balance === null ? "Loading SOL balance…" : `${balance} SOL`}</p>
+                </>
+            ) : <p>Disconnected</p>}
         </div>
     )
 }

@@ -22,21 +22,27 @@ export function InitializeVaultButton() {
     }
 
     return (
-        <div className="space-y-3">
+        <div className="panel setup-panel">
             {!data.vaultExists && (
-                <button
-                    onClick={() => mutate()}
-                    disabled={isPending}
-                    className="rounded bg-blue-600 px-4 py-2 disabled:opacity-50"
-                >
-                    {isPending ? "Initializing..." : "Initialize Vault"}
-                </button>
+                <div className="setup-content">
+                    <div>
+                        <h3>Set up your vault</h3>
+                        <p className="muted">Initialize your vault to start moving tokens.</p>
+                    </div>
+                    <button
+                        onClick={() => mutate()}
+                        disabled={isPending}
+                        className="action-button"
+                    >
+                        {isPending ? "Initializing..." : "Initialize Vault"}
+                    </button>
+                </div>
             )}
 
-            {isError && <p className="text-red-500">{error.message}</p>}
+            {isError && <p className="feedback-error" role="alert">{error.message}</p>}
 
             {isSuccess && (
-                <div className="text-green-500">
+                <div className="feedback-success" role="status">
                     <p>Vault initialized successfully!</p>
                     <p>Signature: {signature}</p>
                 </div>

@@ -5,15 +5,10 @@ import { useTokenVaultProgram } from "@/hooks/useTokenVaultProgram"
 export function ProgramInfo() {
     const program = useTokenVaultProgram()
 
-    if (!program) {
-        return <p>Program not initialized.</p>
-    }
-
     return (
-        <div>
-            <p>Program connected!</p>
-
-            <p>Program ID: {program.programId.toBase58()}</p>
+        <div className="connection-detail">
+            <h2>Vault program</h2>
+            {program ? <code>{program.programId.toBase58()}</code> : <p>Program unavailable</p>}
         </div>
     )
 }

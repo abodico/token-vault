@@ -6,52 +6,43 @@ import { formatTokenAmount } from "@/lib/token"
 
 export function TransactionHistory() {
     const { connected } = useWallet()
-
     const { data: events, isPending, isError, error } = useVaultEvents()
 
-    if (!connected) return null
-
-    if (isPending) {
-        return <p>Loading transactions...</p>
-    }
-
-    if (isError) {
-        return <p>{error.message}</p>
-    }
-
     return (
-        <div className="space-y-4">
-            <h2 className="text-xl font-bold">Transaction History</h2>
-
-            {events.length === 0 && <p>No transactions yet.</p>}
-
-            {events.map((event) => (
-                <div key={event.id} className="rounded border p-4 space-y-2">
-                    <div className="flex justify-between">
-                        <span className="capitalize">{event.event_type}</span>
-
-                        <span
-                            className={
-                                event.event_type === "deposit"
-                                    ? "text-green-500"
-                                    : "text-red-500"
-                            }
-                        >
-                            {event.event_type === "deposit" ? "+" : "-"}
-
-                            {formatTokenAmount(BigInt(event.amount))}
-
-                            {" Tokens"}
-                        </span>
+        <section id="activity" aria-labelledby="activity-title">
+            <h2 className="section-title" id="activity-title">Transaction history</h2>
+            <div className="panel activity-panel">
+                {connected && events?.length ? (
+                    <ul className="event-list">
+                        {events.map((event) => (
+                            <li className="event-row" key={event.id}>
+                                <span className="tile-icon" aria-hidden="true">
+                                    {event.event_type === "deposit" ? "↓" : "↑"}
+                                </span>
+                                <div className="event-info">
+                                    <strong>{event.event_type}</strong>
+                                    <time dateTime={event.created_at}>{new Date(event.created_at).toLocaleString()}</time>
+                                    <code>{event.signature}</code>
+                                </div>
+                                <span className="event-amount" data-kind={event.event_type}>
+                                    {event.event_type === "deposit" ? "+" : "−"}
+                                    {formatTokenAmount(BigInt(event.amount))} Tokens
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <div className="activity-empty" role="status">
+                        <span className="tile-icon" aria-hidden="true">↔</span>
+                        <p className={connected && isError ? "feedback-error" : undefined}>
+                            {!connected ? "Connect your wallet to see transaction history."
+                                : isPending ? "Loading transactions…"
+                                : isError ? error.message
+                                : "No transactions yet."}
+                        </p>
                     </div>
-
-                    <p>{new Date(event.created_at).toLocaleString()}</p>
-
-                    <p className="break-all text-sm">
-                        Signature: {event.signature}
-                    </p>
-                </div>
-            ))}
-        </div>
+                )}
+            </div>
+        </section>
     )
 }

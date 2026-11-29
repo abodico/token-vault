@@ -36,23 +36,24 @@ export function DepositForm() {
     }
 
     return (
-        <div className="space-y-3">
-            <h2 className="text-xl font-bold">Deposit Tokens</h2>
+        <div className="panel transfer-panel">
+            <h3><span aria-hidden="true" className="tile-icon">↓</span> Deposit tokens</h3>
 
-            <p>
+            <p className="muted">
                 Available: {formatTokenAmount(balances.userBalance)}
                 {" Tokens"}
             </p>
 
-            <div className="flex gap-2">
+            <label className="amount-label" htmlFor="deposit-amount">Amount</label>
+            <div className="amount-field">
                 <input
+                    id="deposit-amount"
                     type="text"
                     inputMode="decimal"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    placeholder="Enter amount"
+                    placeholder="0.00"
                     disabled={isPending}
-                    className="rounded border px-3 py-2"
                 />
 
                 <button
@@ -60,7 +61,7 @@ export function DepositForm() {
                         setAmount(formatTokenAmount(balances.userBalance))
                     }
                     disabled={isPending}
-                    className="rounded border px-3 py-2"
+                    className="max-button"
                 >
                     Max
                 </button>
@@ -73,15 +74,15 @@ export function DepositForm() {
                     })
                 }
                 disabled={isPending || !isValidAmount}
-                className="rounded bg-blue-600 px-4 py-2 disabled:opacity-50"
+                className="action-button"
             >
                 {isPending ? "Depositing..." : "Deposit"}
             </button>
 
-            {isError && <p className="text-red-500">{error.message}</p>}
+            {isError && <p className="feedback-error" role="alert">{error.message}</p>}
 
             {isSuccess && (
-                <div className="text-green-500">
+                <div className="feedback-success" role="status">
                     <p>Deposit successful!</p>
                     <p>Signature: {signature}</p>
                 </div>
